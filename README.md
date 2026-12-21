@@ -98,3 +98,19 @@ This repository is a portfolio project demonstrating the development of a Telegr
 ---
 
 **Built with TypeScript and Cloudflare Workers.**
+
+📸 Screenshots
+
+1. Service and Barber Selection
+
+
+
+2. Date Selection
+
+
+
+3. Available Time Slots
+
+
+
+4. Booking Confirmation
