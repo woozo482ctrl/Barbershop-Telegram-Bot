@@ -1,4 +1,4 @@
-# 💈 Barbershop Telegram Bot
+#  Barbershop Telegram Bot
 
 A Telegram-based appointment booking system for barbershops, built with **TypeScript**, **Cloudflare Workers**, and **Cloudflare D1**.
 
@@ -40,6 +40,82 @@ Barbershop Telegram Bot is designed to automate the appointment booking process 
 ├── vitest.config.mts    # Vitest configuration
 └── wrangler.jsonc       # Cloudflare Workers configuration
 ```
+
+## 🏗️ Architecture
+
+The bot uses a serverless architecture built around Cloudflare Workers.
+
+```text
+Telegram Client
+      |
+      | HTTPS Webhook
+      v
+Cloudflare Worker
+(TypeScript + grammY)
+      |
+      +--------------------+
+      |                    |
+      v                    v
+Cloudflare D1         Cron Triggers
+(Database)            (Scheduled Jobs)
+      |                    |
+      +--------------------+
+               |
+               v
+        Telegram Bot API
+```
+
+### Core Components
+
+- **Telegram Bot API** — receives user interactions and sends messages.
+- **Cloudflare Workers** — executes bot logic in a serverless environment.
+- **grammY** — handles Telegram updates, commands and callback queries.
+- **Cloudflare D1** — stores users, barbers, services, schedules and appointments.
+- **Cron Triggers** — periodically executes scheduled background tasks.
+- **Wrangler** — manages local development and deployment.
+
+## ⚙️ Booking Workflow
+
+The customer booking process follows these steps:
+
+1. Select a service.
+2. Select a barber.
+3. Choose an available date.
+4. Select an available time slot.
+5. Share a phone number to complete the booking.
+6. Receive booking confirmation.
+
+## 🔐 Reliability and Security
+
+The project documentation covers several important reliability considerations:
+
+- Webhook secret validation.
+- Protection against unauthorized incoming requests.
+- Prevention of overlapping appointments.
+- Persistent appointment storage.
+- Reminder job statuses and recovery considerations.
+- Timezone-aware appointment scheduling.
+
+## 🕒 Scheduled Tasks
+
+The planned background processing uses Cloudflare Cron Triggers.
+
+The reminder scheduler is configured to run periodically and process pending reminder jobs.
+
+Reminder delivery uses database statuses to reduce duplicate processing. Exactly-once delivery cannot be guaranteed across the database and Telegram API.
+
+## 🗄️ Database Migration
+
+The project evolved from a Python and PostgreSQL implementation toward a TypeScript and Cloudflare D1 architecture.
+
+The migration process covers:
+
+- Users and Telegram identifiers.
+- Barbers and roles.
+- Services and prices.
+- Barber-service relationships.
+- Working schedules and exceptions.
+- Existing appointments and their statuses.
 
 ## 🚀 Getting Started
 
